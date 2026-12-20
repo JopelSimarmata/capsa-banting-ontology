@@ -1,0 +1,14 @@
+PREFIX ex: <http://example.org/capsa-banting#>
+SELECT DISTINCT ?kombinasi ?kekuatan
+WHERE {
+  ex:Giliran001 ex:pemainAktif ?pemain ;
+                ex:kombinasiLawan ?lawan .
+  ?pemain ex:memilikiKombinasi ?kombinasi .
+  ?kombinasi a ex:Pair ;
+             ex:terdiriDari/ex:memilikiNilai/ex:angkaKekuatan ?kekuatan .
+  ?lawan a ex:Pair ;
+         ex:terdiriDari/ex:memilikiNilai/ex:angkaKekuatan ?nilaiLawan .
+  FILTER(?kekuatan > ?nilaiLawan)
+}
+ORDER BY ASC(?kekuatan)
+LIMIT 1

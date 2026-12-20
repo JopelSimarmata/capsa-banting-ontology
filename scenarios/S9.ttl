@@ -1,0 +1,21 @@
+@prefix ex: <http://example.org/capsa-banting#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:Budi a ex:Pemain .
+ex:Jopel a ex:Pemain .
+ex:Giliran001 a ex:Giliran ; ex:pemainAktif ex:Budi ; ex:kombinasiLawan ex:KombLawan .
+ex:Kartu8Sekop a ex:Kartu ; ex:memilikiNilai ex:Nilai8 .
+ex:Kartu8Hati a ex:Kartu ; ex:memilikiNilai ex:Nilai8 .
+ex:Pair8a a ex:Pair ; ex:terdiriDari ex:Kartu8Sekop, ex:Kartu8Hati .
+ex:Budi ex:memilikiKombinasi ex:Pair8a .
+ex:Kartu8Wajik a ex:Kartu ; ex:memilikiNilai ex:Nilai8 .
+ex:Kartu8Keriting a ex:Kartu ; ex:memilikiNilai ex:Nilai8 .
+ex:Pair8b a ex:Pair ; ex:terdiriDari ex:Kartu8Wajik, ex:Kartu8Keriting .
+ex:Budi ex:memilikiKombinasi ex:Pair8b .
+ex:Kartu5Lawan1 a ex:Kartu ; ex:memilikiNilai ex:Nilai5 .
+ex:Kartu5Lawan2 a ex:Kartu ; ex:memilikiNilai ex:Nilai5 .
+ex:KombLawan a ex:Pair ; ex:terdiriDari ex:Kartu5Lawan1, ex:Kartu5Lawan2 .
+ex:Jopel ex:memilikiKombinasi ex:KombLawan .
+ex:Nilai5 a ex:NilaiKartu ; ex:angkaKekuatan 5 .
+ex:Nilai8 a ex:NilaiKartu ; ex:angkaKekuatan 8 .

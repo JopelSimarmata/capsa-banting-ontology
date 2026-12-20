@@ -1,0 +1,5 @@
+PREFIX ex: <http://example.org/capsa-banting#>
+SELECT ?kombinasi
+WHERE {
+  ex:Budi ex:memilikiKombinasi ?kombinasi .
+}

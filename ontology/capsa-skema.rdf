@@ -1,0 +1,193 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://example.org/capsa-banting#OntologiCapsaBanting#"
+     xml:base="http://example.org/capsa-banting#OntologiCapsaBanting"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:capsa="http://example.org/capsa-banting#">
+    <owl:Ontology rdf:about="http://example.org/capsa-banting#OntologiCapsaBanting">
+        <rdfs:comment xml:lang="id">Ontologi sederhana untuk rekomendasi kombinasi Pair terlemah yang dapat mengalahkan Pair lawan. Hanya memodelkan Single dan Pair; nilai sama dan tie-break suit tidak ditangani.</rdfs:comment>
+    </owl:Ontology>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://example.org/capsa-banting#kombinasiLawan -->
+
+    <owl:ObjectProperty rdf:about="http://example.org/capsa-banting#kombinasiLawan">
+        <rdfs:domain rdf:resource="http://example.org/capsa-banting#Giliran"/>
+        <rdfs:range rdf:resource="http://example.org/capsa-banting#Kombinasi"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://example.org/capsa-banting#memilikiJenis -->
+
+    <owl:ObjectProperty rdf:about="http://example.org/capsa-banting#memilikiJenis">
+        <rdfs:domain rdf:resource="http://example.org/capsa-banting#Kartu"/>
+        <rdfs:range rdf:resource="http://example.org/capsa-banting#JenisKartu"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://example.org/capsa-banting#memilikiKartu -->
+
+    <owl:ObjectProperty rdf:about="http://example.org/capsa-banting#memilikiKartu">
+        <rdfs:domain rdf:resource="http://example.org/capsa-banting#Pemain"/>
+        <rdfs:range rdf:resource="http://example.org/capsa-banting#Kartu"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://example.org/capsa-banting#memilikiKombinasi -->
+
+    <owl:ObjectProperty rdf:about="http://example.org/capsa-banting#memilikiKombinasi">
+        <rdfs:domain rdf:resource="http://example.org/capsa-banting#Pemain"/>
+        <rdfs:range rdf:resource="http://example.org/capsa-banting#Kombinasi"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://example.org/capsa-banting#memilikiNilai -->
+
+    <owl:ObjectProperty rdf:about="http://example.org/capsa-banting#memilikiNilai">
+        <rdfs:domain rdf:resource="http://example.org/capsa-banting#Kartu"/>
+        <rdfs:range rdf:resource="http://example.org/capsa-banting#NilaiKartu"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://example.org/capsa-banting#pemainAktif -->
+
+    <owl:ObjectProperty rdf:about="http://example.org/capsa-banting#pemainAktif">
+        <rdfs:domain rdf:resource="http://example.org/capsa-banting#Giliran"/>
+        <rdfs:range rdf:resource="http://example.org/capsa-banting#Pemain"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://example.org/capsa-banting#terdiriDari -->
+
+    <owl:ObjectProperty rdf:about="http://example.org/capsa-banting#terdiriDari">
+        <rdfs:domain rdf:resource="http://example.org/capsa-banting#Kombinasi"/>
+        <rdfs:range rdf:resource="http://example.org/capsa-banting#Kartu"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://example.org/capsa-banting#angkaKekuatan -->
+
+    <owl:DatatypeProperty rdf:about="http://example.org/capsa-banting#angkaKekuatan">
+        <rdfs:domain rdf:resource="http://example.org/capsa-banting#NilaiKartu"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://example.org/capsa-banting#namaPemain -->
+
+    <owl:DatatypeProperty rdf:about="http://example.org/capsa-banting#namaPemain">
+        <rdfs:domain rdf:resource="http://example.org/capsa-banting#Pemain"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://example.org/capsa-banting#nomorGiliran -->
+
+    <owl:DatatypeProperty rdf:about="http://example.org/capsa-banting#nomorGiliran">
+        <rdfs:domain rdf:resource="http://example.org/capsa-banting#Giliran"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://example.org/capsa-banting#Giliran -->
+
+    <owl:Class rdf:about="http://example.org/capsa-banting#Giliran"/>
+    
+
+
+    <!-- http://example.org/capsa-banting#JenisKartu -->
+
+    <owl:Class rdf:about="http://example.org/capsa-banting#JenisKartu"/>
+    
+
+
+    <!-- http://example.org/capsa-banting#Kartu -->
+
+    <owl:Class rdf:about="http://example.org/capsa-banting#Kartu"/>
+    
+
+
+    <!-- http://example.org/capsa-banting#Kombinasi -->
+
+    <owl:Class rdf:about="http://example.org/capsa-banting#Kombinasi"/>
+    
+
+
+    <!-- http://example.org/capsa-banting#NilaiKartu -->
+
+    <owl:Class rdf:about="http://example.org/capsa-banting#NilaiKartu"/>
+    
+
+
+    <!-- http://example.org/capsa-banting#Pair -->
+
+    <owl:Class rdf:about="http://example.org/capsa-banting#Pair">
+        <rdfs:subClassOf rdf:resource="http://example.org/capsa-banting#Kombinasi"/>
+    </owl:Class>
+    
+
+
+    <!-- http://example.org/capsa-banting#Pemain -->
+
+    <owl:Class rdf:about="http://example.org/capsa-banting#Pemain"/>
+    
+
+
+    <!-- http://example.org/capsa-banting#Single -->
+
+    <owl:Class rdf:about="http://example.org/capsa-banting#Single">
+        <rdfs:subClassOf rdf:resource="http://example.org/capsa-banting#Kombinasi"/>
+    </owl:Class>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->
+

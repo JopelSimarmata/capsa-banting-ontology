@@ -1,0 +1,261 @@
+Prefix(:=<http://example.org/capsa-banting#OntologiCapsaBanting#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(capsa:=<http://example.org/capsa-banting#>)
+
+
+Ontology(<http://example.org/capsa-banting#OntologiCapsaBanting>
+Annotation(rdfs:comment "Ontologi sederhana untuk rekomendasi kombinasi Pair terlemah yang dapat mengalahkan Pair lawan. Hanya memodelkan Single dan Pair; nilai sama dan tie-break suit tidak ditangani."@id)
+
+Declaration(Class(capsa:Giliran))
+Declaration(Class(capsa:JenisKartu))
+Declaration(Class(capsa:Kartu))
+Declaration(Class(capsa:Kombinasi))
+Declaration(Class(capsa:NilaiKartu))
+Declaration(Class(capsa:Pair))
+Declaration(Class(capsa:Pemain))
+Declaration(Class(capsa:Single))
+Declaration(ObjectProperty(capsa:kombinasiLawan))
+Declaration(ObjectProperty(capsa:memilikiJenis))
+Declaration(ObjectProperty(capsa:memilikiKartu))
+Declaration(ObjectProperty(capsa:memilikiKombinasi))
+Declaration(ObjectProperty(capsa:memilikiNilai))
+Declaration(ObjectProperty(capsa:pemainAktif))
+Declaration(ObjectProperty(capsa:terdiriDari))
+Declaration(DataProperty(capsa:angkaKekuatan))
+Declaration(DataProperty(capsa:namaPemain))
+Declaration(DataProperty(capsa:nomorGiliran))
+Declaration(NamedIndividual(capsa:Budi))
+Declaration(NamedIndividual(capsa:Giliran001))
+Declaration(NamedIndividual(capsa:Hati))
+Declaration(NamedIndividual(capsa:Jopel))
+Declaration(NamedIndividual(capsa:Kartu10Hati))
+Declaration(NamedIndividual(capsa:Kartu10Sekop))
+Declaration(NamedIndividual(capsa:Kartu5Hati))
+Declaration(NamedIndividual(capsa:Kartu5Sekop))
+Declaration(NamedIndividual(capsa:Kartu8Hati))
+Declaration(NamedIndividual(capsa:Kartu8Sekop))
+Declaration(NamedIndividual(capsa:KartuAsHati))
+Declaration(NamedIndividual(capsa:KartuAsSekop))
+Declaration(NamedIndividual(capsa:Nilai10))
+Declaration(NamedIndividual(capsa:Nilai5))
+Declaration(NamedIndividual(capsa:Nilai8))
+Declaration(NamedIndividual(capsa:NilaiAs))
+Declaration(NamedIndividual(capsa:Pair10))
+Declaration(NamedIndividual(capsa:Pair5))
+Declaration(NamedIndividual(capsa:Pair8))
+Declaration(NamedIndividual(capsa:PairAs))
+Declaration(NamedIndividual(capsa:Sekop))
+
+############################
+#   Object Properties
+############################
+
+# Object Property: capsa:kombinasiLawan (capsa:kombinasiLawan)
+
+ObjectPropertyDomain(capsa:kombinasiLawan capsa:Giliran)
+ObjectPropertyRange(capsa:kombinasiLawan capsa:Kombinasi)
+
+# Object Property: capsa:memilikiJenis (capsa:memilikiJenis)
+
+ObjectPropertyDomain(capsa:memilikiJenis capsa:Kartu)
+ObjectPropertyRange(capsa:memilikiJenis capsa:JenisKartu)
+
+# Object Property: capsa:memilikiKartu (capsa:memilikiKartu)
+
+ObjectPropertyDomain(capsa:memilikiKartu capsa:Pemain)
+ObjectPropertyRange(capsa:memilikiKartu capsa:Kartu)
+
+# Object Property: capsa:memilikiKombinasi (capsa:memilikiKombinasi)
+
+ObjectPropertyDomain(capsa:memilikiKombinasi capsa:Pemain)
+ObjectPropertyRange(capsa:memilikiKombinasi capsa:Kombinasi)
+
+# Object Property: capsa:memilikiNilai (capsa:memilikiNilai)
+
+ObjectPropertyDomain(capsa:memilikiNilai capsa:Kartu)
+ObjectPropertyRange(capsa:memilikiNilai capsa:NilaiKartu)
+
+# Object Property: capsa:pemainAktif (capsa:pemainAktif)
+
+ObjectPropertyDomain(capsa:pemainAktif capsa:Giliran)
+ObjectPropertyRange(capsa:pemainAktif capsa:Pemain)
+
+# Object Property: capsa:terdiriDari (capsa:terdiriDari)
+
+ObjectPropertyDomain(capsa:terdiriDari capsa:Kombinasi)
+ObjectPropertyRange(capsa:terdiriDari capsa:Kartu)
+
+
+############################
+#   Data Properties
+############################
+
+# Data Property: capsa:angkaKekuatan (capsa:angkaKekuatan)
+
+DataPropertyDomain(capsa:angkaKekuatan capsa:NilaiKartu)
+DataPropertyRange(capsa:angkaKekuatan xsd:integer)
+
+# Data Property: capsa:namaPemain (capsa:namaPemain)
+
+DataPropertyDomain(capsa:namaPemain capsa:Pemain)
+DataPropertyRange(capsa:namaPemain xsd:string)
+
+# Data Property: capsa:nomorGiliran (capsa:nomorGiliran)
+
+DataPropertyDomain(capsa:nomorGiliran capsa:Giliran)
+DataPropertyRange(capsa:nomorGiliran xsd:integer)
+
+
+
+############################
+#   Classes
+############################
+
+# Class: capsa:Pair (capsa:Pair)
+
+SubClassOf(capsa:Pair capsa:Kombinasi)
+
+# Class: capsa:Single (capsa:Single)
+
+SubClassOf(capsa:Single capsa:Kombinasi)
+
+
+############################
+#   Named Individuals
+############################
+
+# Individual: capsa:Budi (capsa:Budi)
+
+ClassAssertion(capsa:Pemain capsa:Budi)
+ObjectPropertyAssertion(capsa:memilikiKartu capsa:Budi capsa:Kartu10Hati)
+ObjectPropertyAssertion(capsa:memilikiKartu capsa:Budi capsa:Kartu10Sekop)
+ObjectPropertyAssertion(capsa:memilikiKartu capsa:Budi capsa:Kartu5Hati)
+ObjectPropertyAssertion(capsa:memilikiKartu capsa:Budi capsa:Kartu5Sekop)
+ObjectPropertyAssertion(capsa:memilikiKartu capsa:Budi capsa:KartuAsHati)
+ObjectPropertyAssertion(capsa:memilikiKartu capsa:Budi capsa:KartuAsSekop)
+ObjectPropertyAssertion(capsa:memilikiKombinasi capsa:Budi capsa:Pair10)
+ObjectPropertyAssertion(capsa:memilikiKombinasi capsa:Budi capsa:Pair5)
+ObjectPropertyAssertion(capsa:memilikiKombinasi capsa:Budi capsa:PairAs)
+DataPropertyAssertion(capsa:namaPemain capsa:Budi "Budi")
+
+# Individual: capsa:Giliran001 (capsa:Giliran001)
+
+ClassAssertion(capsa:Giliran capsa:Giliran001)
+ObjectPropertyAssertion(capsa:kombinasiLawan capsa:Giliran001 capsa:Pair8)
+ObjectPropertyAssertion(capsa:pemainAktif capsa:Giliran001 capsa:Budi)
+DataPropertyAssertion(capsa:nomorGiliran capsa:Giliran001 "1"^^xsd:integer)
+
+# Individual: capsa:Hati (capsa:Hati)
+
+ClassAssertion(capsa:JenisKartu capsa:Hati)
+
+# Individual: capsa:Jopel (capsa:Jopel)
+
+ClassAssertion(capsa:Pemain capsa:Jopel)
+ObjectPropertyAssertion(capsa:memilikiKartu capsa:Jopel capsa:Kartu8Hati)
+ObjectPropertyAssertion(capsa:memilikiKartu capsa:Jopel capsa:Kartu8Sekop)
+ObjectPropertyAssertion(capsa:memilikiKombinasi capsa:Jopel capsa:Pair8)
+DataPropertyAssertion(capsa:namaPemain capsa:Jopel "Jopel")
+
+# Individual: capsa:Kartu10Hati (capsa:Kartu10Hati)
+
+ClassAssertion(capsa:Kartu capsa:Kartu10Hati)
+ObjectPropertyAssertion(capsa:memilikiJenis capsa:Kartu10Hati capsa:Hati)
+ObjectPropertyAssertion(capsa:memilikiNilai capsa:Kartu10Hati capsa:Nilai10)
+
+# Individual: capsa:Kartu10Sekop (capsa:Kartu10Sekop)
+
+ClassAssertion(capsa:Kartu capsa:Kartu10Sekop)
+ObjectPropertyAssertion(capsa:memilikiJenis capsa:Kartu10Sekop capsa:Sekop)
+ObjectPropertyAssertion(capsa:memilikiNilai capsa:Kartu10Sekop capsa:Nilai10)
+
+# Individual: capsa:Kartu5Hati (capsa:Kartu5Hati)
+
+ClassAssertion(capsa:Kartu capsa:Kartu5Hati)
+ObjectPropertyAssertion(capsa:memilikiJenis capsa:Kartu5Hati capsa:Hati)
+ObjectPropertyAssertion(capsa:memilikiNilai capsa:Kartu5Hati capsa:Nilai5)
+
+# Individual: capsa:Kartu5Sekop (capsa:Kartu5Sekop)
+
+ClassAssertion(capsa:Kartu capsa:Kartu5Sekop)
+ObjectPropertyAssertion(capsa:memilikiJenis capsa:Kartu5Sekop capsa:Sekop)
+ObjectPropertyAssertion(capsa:memilikiNilai capsa:Kartu5Sekop capsa:Nilai5)
+
+# Individual: capsa:Kartu8Hati (capsa:Kartu8Hati)
+
+ClassAssertion(capsa:Kartu capsa:Kartu8Hati)
+ObjectPropertyAssertion(capsa:memilikiJenis capsa:Kartu8Hati capsa:Hati)
+ObjectPropertyAssertion(capsa:memilikiNilai capsa:Kartu8Hati capsa:Nilai8)
+
+# Individual: capsa:Kartu8Sekop (capsa:Kartu8Sekop)
+
+ClassAssertion(capsa:Kartu capsa:Kartu8Sekop)
+ObjectPropertyAssertion(capsa:memilikiJenis capsa:Kartu8Sekop capsa:Sekop)
+ObjectPropertyAssertion(capsa:memilikiNilai capsa:Kartu8Sekop capsa:Nilai8)
+
+# Individual: capsa:KartuAsHati (capsa:KartuAsHati)
+
+ClassAssertion(capsa:Kartu capsa:KartuAsHati)
+ObjectPropertyAssertion(capsa:memilikiJenis capsa:KartuAsHati capsa:Hati)
+ObjectPropertyAssertion(capsa:memilikiNilai capsa:KartuAsHati capsa:NilaiAs)
+
+# Individual: capsa:KartuAsSekop (capsa:KartuAsSekop)
+
+ClassAssertion(capsa:Kartu capsa:KartuAsSekop)
+ObjectPropertyAssertion(capsa:memilikiJenis capsa:KartuAsSekop capsa:Sekop)
+ObjectPropertyAssertion(capsa:memilikiNilai capsa:KartuAsSekop capsa:NilaiAs)
+
+# Individual: capsa:Nilai10 (capsa:Nilai10)
+
+ClassAssertion(capsa:NilaiKartu capsa:Nilai10)
+DataPropertyAssertion(capsa:angkaKekuatan capsa:Nilai10 "10"^^xsd:integer)
+
+# Individual: capsa:Nilai5 (capsa:Nilai5)
+
+ClassAssertion(capsa:NilaiKartu capsa:Nilai5)
+DataPropertyAssertion(capsa:angkaKekuatan capsa:Nilai5 "5"^^xsd:integer)
+
+# Individual: capsa:Nilai8 (capsa:Nilai8)
+
+ClassAssertion(capsa:NilaiKartu capsa:Nilai8)
+DataPropertyAssertion(capsa:angkaKekuatan capsa:Nilai8 "8"^^xsd:integer)
+
+# Individual: capsa:NilaiAs (capsa:NilaiAs)
+
+ClassAssertion(capsa:NilaiKartu capsa:NilaiAs)
+DataPropertyAssertion(capsa:angkaKekuatan capsa:NilaiAs "14"^^xsd:integer)
+
+# Individual: capsa:Pair10 (capsa:Pair10)
+
+ClassAssertion(capsa:Pair capsa:Pair10)
+ObjectPropertyAssertion(capsa:terdiriDari capsa:Pair10 capsa:Kartu10Hati)
+ObjectPropertyAssertion(capsa:terdiriDari capsa:Pair10 capsa:Kartu10Sekop)
+
+# Individual: capsa:Pair5 (capsa:Pair5)
+
+ClassAssertion(capsa:Pair capsa:Pair5)
+ObjectPropertyAssertion(capsa:terdiriDari capsa:Pair5 capsa:Kartu5Hati)
+ObjectPropertyAssertion(capsa:terdiriDari capsa:Pair5 capsa:Kartu5Sekop)
+
+# Individual: capsa:Pair8 (capsa:Pair8)
+
+ClassAssertion(capsa:Pair capsa:Pair8)
+ObjectPropertyAssertion(capsa:terdiriDari capsa:Pair8 capsa:Kartu8Hati)
+ObjectPropertyAssertion(capsa:terdiriDari capsa:Pair8 capsa:Kartu8Sekop)
+
+# Individual: capsa:PairAs (capsa:PairAs)
+
+ClassAssertion(capsa:Pair capsa:PairAs)
+ObjectPropertyAssertion(capsa:terdiriDari capsa:PairAs capsa:KartuAsHati)
+ObjectPropertyAssertion(capsa:terdiriDari capsa:PairAs capsa:KartuAsSekop)
+
+# Individual: capsa:Sekop (capsa:Sekop)
+
+ClassAssertion(capsa:JenisKartu capsa:Sekop)
+
+
+)
